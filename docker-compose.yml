@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  node1:
+    build: ./kv-node
+    container_name: node1
+    ports:
+      - "5001:5001"
+    environment:
+      - PORT=5001
+      - NODE_NAME=node1
+
+  node2:
+    build: ./kv-node
+    container_name: node2
+    ports:
+      - "5002:5002"
+    environment:
+      - PORT=5002
+      - NODE_NAME=node2
+
+  node3:
+    build: ./kv-node
+    container_name: node3
+    ports:
+      - "5003:5003"
+    environment:
+      - PORT=5003
+      - NODE_NAME=node3
+
+  load-balancer:
+    build: ./load-balancer
+    container_name: load-balancer
+    ports:
+      - "5050:5050"
+    depends_on:
+      - node1
+      - node2
+      - node3
